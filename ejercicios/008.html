@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ejercicio 8 · Filtros y transformaciones en arrays de objetos</title>
+<link rel="stylesheet" href="../css/tailwind.css">
+</head>
+<body class="min-h-screen bg-slate-100 font-sans text-lg text-ink antialiased">
+<header class="bg-code text-white">
+<div class="mx-auto max-w-6xl px-5 pb-10 pt-6">
+<a href="../index.html" class="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-sm font-bold text-white no-underline transition hover:bg-white/20">← Índice</a>
+<div class="mt-6 flex flex-wrap items-center gap-2 text-sm font-bold">
+<span class="rounded-full bg-lime px-3 py-1 text-code">Ejercicio 8</span>
+<span class="rounded-full px-3 py-1 ring-1 bg-amber-100 text-amber-800 ring-amber-300">Medio</span>
+<span class="rounded-full bg-white/10 px-3 py-1 text-slate-200">filter y map</span>
+</div>
+<h1 class="mt-4 font-serif text-4xl font-bold leading-tight sm:text-5xl">Filtros y transformaciones en arrays de objetos</h1>
+</div>
+</header>
+<main class="mx-auto grid max-w-6xl gap-6 px-5 py-8 lg:grid-cols-5">
+<section class="space-y-5 lg:col-span-3">
+<article class="rounded-2xl border-l-8 border-olive bg-white p-6 shadow-sm">
+<h2 class="mb-3 text-sm font-bold uppercase tracking-widest text-olive">Enunciado</h2>
+<div class="whitespace-pre-wrap font-sans text-base leading-7">Crea un array de objetos llamado productos con estos datos (propiedades
+nombre, precio y disponible):
+
+  &quot;Teclado&quot;      15    true
+  &quot;Monitor&quot;      120   true
+  &quot;Ratón&quot;        10    false
+  &quot;Alfombrilla&quot;  8     true
+  &quot;Webcam&quot;       20    true
+
+  1) Filtra los productos que estén disponibles y cuyo precio sea menor de
+     20 euros (variable filtrados).
+  2) Transforma el array resultante para quedarte solo con los nombres
+     (variable nombres).
+
+Muestra nombres con console.log().</div>
+</article>
+<div class="rounded-2xl bg-code p-5 shadow-sm"><p class="mb-2 text-xs font-bold uppercase tracking-widest text-lime">Resultado esperado</p><pre class="overflow-x-auto font-mono text-sm leading-relaxed text-slate-100">[&quot;Teclado&quot;,&quot;Alfombrilla&quot;]</pre></div>
+<aside class="flex gap-4 rounded-2xl bg-panel p-5 text-base">
+<span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-olive text-xl font-bold text-white">✎</span>
+<p class="leading-relaxed text-slate-700"><b class="text-ink">Cómo trabajar:</b> abre <code class="rounded bg-white px-1.5 py-0.5 font-mono text-sm text-olive">js/008.js</code> en tu editor, escribe tu código debajo de «TU CÓDIGO», guarda y recarga esta página.</p>
+</aside>
+</section>
+<section class="space-y-5 lg:col-span-2 lg:sticky lg:top-6 lg:self-start">
+<div class="overflow-hidden rounded-2xl bg-code shadow-lg">
+<div class="flex items-center gap-2 bg-black/30 px-4 py-2.5"><span class="h-3 w-3 rounded-full bg-rose-400"></span><span class="h-3 w-3 rounded-full bg-amber-300"></span><span class="h-3 w-3 rounded-full bg-emerald-400"></span><span class="ml-3 font-mono text-xs uppercase tracking-widest text-slate-400">Salida</span></div>
+<div id="salida" aria-live="polite" class="max-h-96 min-h-24 overflow-auto px-4 py-3 font-mono text-sm leading-6"></div>
+</div>
+<div class="rounded-2xl bg-white p-5 shadow-sm">
+<div class="mb-3 flex items-center justify-between"><h2 class="text-sm font-bold uppercase tracking-widest text-olive">Comprobaciones</h2></div>
+<div class="h-2.5 overflow-hidden rounded-full bg-slate-200"><div id="barra" class="h-full w-0 rounded-full bg-olive"></div></div>
+<p id="resumen" class="mb-4 mt-2 text-sm font-bold"></p>
+<div id="comprobaciones" class="space-y-2"></div>
+</div>
+</section>
+</main>
+<script src="../js/salida.js"></script>
+<script src="../js/008.js"></script>
+<script>
+// ===== COMPROBACIONES (no las toques) =====
+probar('productos tiene los 5 productos', function () { return Array.isArray(productos) && productos.length === 5; });
+probar('filtrados contiene solo los disponibles de menos de 20 €', function () { return filtrados.length === 2 && filtrados.every(function (p) { return p.disponible === true && p.precio < 20; }); });
+probar('nombres contiene solo los nombres', function () { return JSON.stringify(nombres) === '["Teclado","Alfombrilla"]'; });
+probar('Muestras los nombres por consola', function () { return logContiene('["Teclado","Alfombrilla"]'); });
+
+resumen();
+</script>
+</body>
+</html>
